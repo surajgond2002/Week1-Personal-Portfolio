@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 | Shop Landing Page and Form Validation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="week1.css">
+</head>
+<body class="lab">
+<header class="lab-header"><nav class="container lab-nav" aria-label="Main navigation">
+  <strong>Campus Shop</strong><a href="index.html">Portfolio</a><a href="react.html">React Lab</a><a href="#products">Products</a><a href="#contact">Contact</a>
+</nav></header>
+<main class="container lab-main">
+  <section class="shop-hero"><p class="eyebrow">E-COMMERCE LANDING PAGE</p><h1>Essentials for student life.</h1><p>A sample online storefront designed with HTML, CSS Grid and Flexbox.</p><a class="button" href="#products">Explore products</a></section>
+  <section id="products" class="lab-section"><h2>Featured products</h2><p>Demo product listings for frontend practice.</p>
+    <div class="lab-grid">
+      <article class="panel lab-card"><div class="product-icon" aria-hidden="true">&#128214;</div><h3>Notebook</h3><p>A ruled notebook for daily notes.</p><strong class="price">₹149</strong></article>
+      <article class="panel lab-card"><div class="product-icon" aria-hidden="true">&#127911;</div><h3>Headphones</h3><p>Comfortable headphones for studying.</p><strong class="price">₹799</strong></article>
+      <article class="panel lab-card"><div class="product-icon" aria-hidden="true">&#127890;</div><h3>Backpack</h3><p>A lightweight bag for college essentials.</p><strong class="price">₹999</strong></article>
+    </div>
+  </section>
+  <section id="contact" class="lab-section"><h2>JavaScript form validation</h2><p>Enter a name, a valid email address and a message of at least 10 characters.</p>
+    <form id="contactForm" class="panel lab-form" novalidate>
+      <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea>
+      <button class="button" type="submit">Validate form</button><p id="feedback" class="form-message" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer class="lab-footer">Surajkumar Gond | Week 1 Practice Questions</footer>
+<script>
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('feedback');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    let error = '', invalid;
+    if (name.value.trim().length < 2) { error = 'Please enter a valid name.'; invalid = name; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { error = 'Please enter a valid email address.'; invalid = email; }
+    else if (message.value.trim().length < 10) { error = 'Message must contain at least 10 characters.'; invalid = message; }
+    [name, email, message].forEach(field => field.removeAttribute('aria-invalid'));
+    feedback.className = 'form-message ' + (error ? 'error' : 'ok');
+    feedback.textContent = error || 'Form validated successfully! This is a frontend demo; no message was sent.';
+    if (invalid) { invalid.setAttribute('aria-invalid', 'true'); invalid.focus(); }
+    else form.reset();
+  });
+</script>
+</body>
+</html>

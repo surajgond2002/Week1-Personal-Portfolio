@@ -1,0 +1,8 @@
+[
+  {"id":1,"title":"Getting Started with HTML5","category":"HTML","description":"Learn semantic tags and how to structure your first webpage.","readTime":"3 min read"},
+  {"id":2,"title":"Responsive Design with CSS Grid","category":"CSS","description":"Create flexible card layouts using grid and media queries.","readTime":"4 min read"},
+  {"id":3,"title":"JavaScript ES6 Basics","category":"JavaScript","description":"Explore let, const, arrow functions and array methods.","readTime":"5 min read"},
+  {"id":4,"title":"Understanding React Props","category":"React","description":"Pass data from a parent component to reusable child components.","readTime":"4 min read"},
+  {"id":5,"title":"React State and Events","category":"React","description":"Update the user interface when a user interacts with your application.","readTime":"5 min read"},
+  {"id":6,"title":"Building Navigation with Flexbox","category":"CSS","description":"Use flexbox to arrange navigation links on mobile and desktop screens.","readTime":"3 min read"}
+]
